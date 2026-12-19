@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Datum theme documentation</title>
+<meta name="description" content="How to set up and customize the Datum Shopify theme: specification metafields, theme settings, homepage sections, product pages, compare, filters and cart.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+  <a class="brand" href="index.html">Datum <small>Theme documentation</small></a>
+  <nav aria-label="Site"><a href="index.html" aria-current="page">Documentation</a><a href="support.html">Support</a></nav>
+</header>
+
+<div class="wrap">
+<aside>
+  <nav aria-label="On this page">
+    <ol>
+      <li><a href="#start">Getting started</a></li>
+      <li><a href="#specs">Specification metafields</a></li>
+      <li><a href="#settings">Theme settings</a></li>
+      <li><a href="#header">Header and menus</a></li>
+      <li><a href="#home">Homepage sections</a></li>
+      <li><a href="#product">Product pages</a></li>
+      <li><a href="#compare">Compare</a></li>
+      <li><a href="#collection">Collections and filters</a></li>
+      <li><a href="#cart">Cart</a></li>
+      <li><a href="#footer">Footer</a></li>
+      <li><a href="#other">Other pages</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#support">Support policy</a></li>
+    </ol>
+  </nav>
+</aside>
+
+<main id="content">
+  <p class="eyebrow">Datum 1.0.0 · Hazhin Studio</p>
+  <h1>Datum theme documentation</h1>
+  <p class="lead">Datum is a black-and-white Shopify theme for electronics and home appliance stores. Every product leads with its numbers: a key spec on each card, a full specification table, what is in the box, and a compare tray for up to four products.</p>
+
+  <h2 id="start">Getting started</h2>
+  <ol>
+    <li>In Shopify admin, go to <strong>Online Store → Themes</strong> and add Datum.</li>
+    <li>Create the specification metafield definitions described in the <a href="#specs">next section</a>. Datum works without them, but the spec features stay hidden until a product has values.</li>
+    <li>Click <strong>Customize</strong>. Start with <strong>Theme settings</strong> (the gear icon) for logo, colors and fonts, then edit the homepage sections.</li>
+    <li>Install the free <strong>Shopify Search &amp; Discovery</strong> app to choose which filters appear on collection and search pages.</li>
+  </ol>
+  <div class="note"><strong>No photos? No problem.</strong>Product cards can show a large key spec instead of a photo. Choose <em>Theme settings → Product cards → Card media → Key specification tile</em>.</div>
+
+  <h2 id="specs">Specification metafields</h2>
+  <p>Datum reads product metafields in the <code>specs</code> namespace. Create them in <strong>Settings → Custom data → Products → Add definition</strong>. Use exactly these namespaces and keys:</p>
+  <table>
+    <thead><tr><th>Namespace and key</th><th>Type</th><th>Used for</th></tr></thead>
+    <tbody>
+      <tr><td>specs.key_spec</td><td>Single line text</td><td>The large number on product cards and the product page, for example <code>40 h</code>.</td></tr>
+      <tr><td>specs.key_label</td><td>Single line text</td><td>What the key spec measures, for example <code>Battery</code>.</td></tr>
+      <tr><td>specs.chips</td><td>Single line text, list</td><td>Short facts shown as chips on cards and the product page.</td></tr>
+      <tr><td>specs.table</td><td>Multi-line text</td><td>The specification table. Write one <code>Name: Value</code> pair per line. Also feeds compare and the comparison table.</td></tr>
+      <tr><td>specs.in_the_box</td><td>Single line text, list</td><td>The “In the box” list.</td></tr>
+      <tr><td>specs.width / height / depth</td><td>Decimal</td><td>Outer size in centimeters, used by the size and fit check.</td></tr>
+      <tr><td>specs.fit_note</td><td>Single line text</td><td>Short note under the size and fit check.</td></tr>
+      <tr><td>specs.works_with</td><td>Product, list</td><td>Products shown in the “Works with” block.</td></tr>
+    </tbody>
+  </table>
+  <p>Example value for <code>specs.table</code>:</p>
+  <p><code>Battery: 40 h</code><br><code>Bluetooth: 5.3, multipoint</code><br><code>Weight: 254 g</code></p>
+  <p>Use the same names across similar products (for example always <code>Weight</code>, never <code>Mass</code>) so compare can line them up.</p>
+
+  <h2 id="settings">Theme settings</h2>
+  <table>
+    <thead><tr><th>Group</th><th>What you can change</th></tr></thead>
+    <tbody>
+      <tr><td>Logo and favicon</td><td>Logo image, logo width, favicon. Without a logo the store name is shown.</td></tr>
+      <tr><td>Colors</td><td>Color schemes with background, text, muted text, surface, line, button and button label colors. Datum ships with Paper, Tile and Ink schemes; every section has a color scheme setting.</td></tr>
+      <tr><td>Typography</td><td>Heading font, body font, numbers font (used for specs and prices), heading size and body text size.</td></tr>
+      <tr><td>Layout</td><td>Page width, corner radius and space between sections.</td></tr>
+      <tr><td>Product cards</td><td>Card media (photo or key spec tile), image ratio, vendor, specification chips, add to cart button, compare button.</td></tr>
+      <tr><td>Compare</td><td>Turn compare on or off and choose how many products can be compared (2 to 4).</td></tr>
+      <tr><td>Cart</td><td>Cart type (drawer or page), free shipping threshold (0 hides the progress bar), order note.</td></tr>
+      <tr><td>Social media</td><td>Links shown as icons in the footer.</td></tr>
+      <tr><td>Search</td><td>Search suggestions while typing, and whether they show prices.</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="header">Header and menus</h2>
+  <p>The header has a logo, the main menu, search, the account link and the cart. Choose the menu in the <strong>Header</strong> section. Menus can have three levels: the second and third levels open as a dropdown on desktop and as an expanding list in the mobile menu.</p>
+  <p>Edit menus in <strong>Content → Menus</strong>. The <strong>Top bar</strong> section above the header shows short messages, each with an optional link. The country and language selectors appear in the header and footer when your store sells in more than one market or language.</p>
+
+  <h2 id="home">Homepage sections</h2>
+  <table>
+    <thead><tr><th>Section</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>Hero</td><td>Large heading, text, two buttons and up to four figure blocks (a value and a label each, for example <em>2 yr · Warranty</em>).</td></tr>
+      <tr><td>Collection list</td><td>Category tiles. Each block picks a collection; images are optional.</td></tr>
+      <tr><td>Featured products</td><td>A grid of products from one collection.</td></tr>
+      <tr><td>Product finder</td><td>Two questions: a category (one block per collection) and a budget. It sends shoppers to the collection with a price filter. Budget steps are whole numbers separated by commas.</td></tr>
+      <tr><td>Comparison table</td><td>Two to four products side by side. Type the row names (for example <em>Battery, Weight</em>); values come from each product's <code>specs.table</code>.</td></tr>
+      <tr><td>Featured product</td><td>One product with gallery, variant picker and buy buttons.</td></tr>
+      <tr><td>Feature list</td><td>Icons or numbers with a short heading and text.</td></tr>
+      <tr><td>Image with text, Rich text</td><td>Editorial content with headings, text and buttons.</td></tr>
+      <tr><td>Logo list, Blog posts, Email signup, Custom Liquid</td><td>Brand logos, latest articles, a newsletter form, and your own Liquid or HTML.</td></tr>
+    </tbody>
+  </table>
+  <p>Images use the focal point you set in <strong>Content → Files</strong>, so the important part stays visible when the image is cropped.</p>
+
+  <h2 id="product">Product pages</h2>
+  <p>Add, remove and reorder blocks in the <strong>Product information</strong> section:</p>
+  <ul>
+    <li><strong>Key specifications</strong> and <strong>Specification chips</strong>: the first lines of the spec table and the chips.</li>
+    <li><strong>Variant picker</strong>: buttons, color swatches or a dropdown. Swatches use the color or image set on the option value in Shopify. Choosing a variant updates the price, availability, URL and image.</li>
+    <li><strong>Buy buttons</strong>: quantity, add to cart and dynamic checkout buttons (Shop Pay, Apple Pay and others). Shows selling plans (subscriptions) when the product has them, and recipient fields for gift cards.</li>
+    <li><strong>Price</strong>: sale price, unit price, Shop Pay Installments and tax notes.</li>
+    <li><strong>Specifications</strong>, <strong>In the box</strong>, <strong>Size and fit check</strong> and <strong>Works with</strong>: read the metafields above.</li>
+    <li><strong>Inventory status</strong>, <strong>Pickup availability</strong>, <strong>Collapsible tab</strong>, <strong>Compare checkbox</strong>, <strong>Complementary products</strong>, <strong>Share</strong>, <strong>Text</strong>, <strong>Custom Liquid</strong> and app blocks.</li>
+  </ul>
+  <p>The gallery supports images, videos, YouTube and Vimeo videos and 3D models, with “View in your space” on supported phones.</p>
+  <p><strong>Size and fit check:</strong> shoppers type the width, height and depth of their space; Datum compares it with the product's size in centimeters and shows whether it fits.</p>
+
+  <h2 id="compare">Compare</h2>
+  <p>Shoppers tick <strong>Compare</strong> on product cards or product pages. A tray at the bottom of the screen collects up to four products. <strong>Compare</strong> opens a table built from each product's price, brand, size and <code>specs.table</code>, with an option to show only the rows that differ. The selection is saved in the shopper's browser.</p>
+
+  <h2 id="collection">Collections and filters</h2>
+  <p>Collection and search pages have filters in a sidebar on desktop and in a drawer on mobile, a sort menu and a product count. Filters update the results without reloading the page. Choose which filters appear in the <strong>Search &amp; Discovery</strong> app. Swatch filters show the colors set on option values.</p>
+
+  <h2 id="cart">Cart</h2>
+  <p>Choose a cart drawer or a cart page in <strong>Theme settings → Cart</strong>. Both show line and order discounts, unit prices, selling plans, an optional order note and the dynamic checkout buttons. Enter discount codes at checkout. The free shipping bar only shows when you set a threshold; it is a message, the actual shipping rate comes from your shipping settings.</p>
+
+  <h2 id="footer">Footer</h2>
+  <p>The footer has Brand, Menu and Email signup blocks, social icons, the country and language selectors, payment icons, policy links and the <strong>Follow on Shop</strong> button (shown when Shop is set up for your store).</p>
+
+  <h2 id="other">Other pages</h2>
+  <p>Datum includes templates for blog, blog post (with comments), pages, contact, search, list of collections, 404, password and gift card. The gift card page shows the code, a QR code, the balance and an Add to Apple Wallet button.</p>
+
+  <h2 id="faq">FAQ</h2>
+  <h3>The spec table does not show.</h3>
+  <p>Check that the product has a value in <code>specs.table</code> and that the metafield definition uses the namespace <code>specs</code> and key <code>table</code>.</p>
+  <h3>Compare is empty for some rows.</h3>
+  <p>Rows are matched by name. Use the same name before the colon on every product.</p>
+  <h3>The product finder shows all products.</h3>
+  <p>The budget step uses the price filter. Make sure the Price filter is turned on in Search &amp; Discovery.</p>
+  <h3>Can I use photos instead of spec tiles?</h3>
+  <p>Yes. Photos are the default. The spec tile is an option for stores without consistent product photography.</p>
+
+  <h2 id="support">Support policy</h2>
+  <p>Support is free and covers questions about the theme's settings and features, and bugs in the theme's own code. We reply by email within two business days. Support does not cover custom code changes, third-party apps, or themes that have been edited outside the theme editor. <a href="support.html">Contact support</a>.</p>
+</main>
+</div>
+<footer class="bottom">Datum theme for Shopify · Hazhin Studio · <a href="support.html">Support</a></footer>
+</body>
+</html>
